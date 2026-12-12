@@ -20,5 +20,14 @@ export function pickMustTryDishes(categories: MenuCategory[]): MustTryDish[] {
       if (dish.featured) dishes.push({ ...dish, image: dish.image ?? category.sectionImage });
     }
   }
-  return dishes.sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));
+  dishes.sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));
+  // The same dish can be listed (and featured) under more than one category;
+  // show it once in the rail.
+  const seen = new Set<string>();
+  return dishes.filter((dish) => {
+    const name = dish.name?.trim().toLowerCase() ?? "";
+    if (seen.has(name)) return false;
+    seen.add(name);
+    return true;
+  });
 }

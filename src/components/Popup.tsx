@@ -1,4 +1,3 @@
-/* Promo Image */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -41,7 +40,7 @@ export function Popup() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Thanksgiving Notice"
+      aria-label="Special Buffet"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-xs transition-opacity duration-300"
       onClick={() => setIsOpen(false)}
     >
@@ -74,8 +73,8 @@ export function Popup() {
         {/* Promo Image */}
         <div className="relative flex items-center justify-center overflow-hidden">
           <Image
-            src="/ppwa.jpg"
-            alt="Special offer"
+            src="/special_buffet.jpg"
+            alt="Special buffet at Fatima Karahi"
             width={1024}
             height={1024}
             priority

@@ -98,14 +98,14 @@ export function SpecialsCarousel({ dishes }: { dishes: MustTryDish[] }) {
             className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {dishes.map((dish, i) => (
-              <SpecialCard key={dish.name} dish={dish} index={i} total={dishes.length} />
+              <SpecialCard key={dish._key} dish={dish} index={i} total={dishes.length} />
             ))}
           </div>
 
           <div className="mt-[28px] flex items-center justify-center gap-[10px]" role="tablist" aria-label="Slides">
             {dishes.map((dish, i) => (
               <button
-                key={dish.name}
+                key={dish._key}
                 type="button"
                 role="tab"
                 aria-selected={i === activeIndex}
